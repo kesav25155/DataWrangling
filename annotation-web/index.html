@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script>
+        const user = sessionStorage.getItem('name');
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        const buttonState = JSON.parse(localStorage.getItem('buttonState')) || {};
+
+        function updateButtonState(buttonNumber) {
+            const users = buttonState[buttonNumber] || [];
+
+            if (!users.includes(user)) {
+                if (users.length < 3) {
+                    users.push(user);
+                    buttonState[buttonNumber] = users;
+                    localStorage.setItem('buttonState', JSON.stringify(buttonState));
+                    sessionStorage.setItem('lastClickedButton', buttonNumber);
+                    window.location.href = `annotation.php?button=${buttonNumber}`;
+                } else {
+                    alert('This button has already been used by 3 users.');
+                }
+            } else {
+                sessionStorage.setItem('lastClickedButton', buttonNumber);
+                window.location.href = `annotation.php?button=${buttonNumber}`;
+            }
+        }
+
+        function createButtons() {
+            const container = document.getElementById('buttonContainer');
+            const lastClickedButton = sessionStorage.getItem('lastClickedButton');
+            const formSubmitted = sessionStorage.getItem('formSubmitted');
+
+            for (let i = 1; i <= 250; i++) {
+                const button = document.createElement('button');
+                button.classList.add('icon');
+                button.textContent = i;
+
+                if (buttonState[i]) {
+                    if (buttonState[i].includes(user)) {
+                        if (formSubmitted && lastClickedButton == i) {
+                            button.classList.add('tick');
+                            button.disabled = true;
+                        }
+                    } else if (buttonState[i].length >= 3) {
+                        button.classList.add('cross');
+                        button.disabled = true;
+                    }
+                }
+
+                button.onclick = () => updateButtonState(i);
+                container.appendChild(button);
+            }
+
+            sessionStorage.removeItem('formSubmitted'); // Reset form submission state
+        }
+
+        document.addEventListener('DOMContentLoaded', createButtons);
+    </script>
+    <style>
+        h1 {
+            float: left;
+        }
+        body {
+            color: skyblue;
+            background-image: url("polygon-scatter-haikei.png");
+            font-family: Arial, sans-serif;
+        }
+        .content-wrapper {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            color: white;
+        }
+        a {
+            display: block;
+            width: 60px;
+            margin: 20px auto;
+            text-align: center;
+            color: midnightblue;
+            padding: 10px;
+            border: 20px;
+            background-color: cornflowerblue;
+            border-radius: 5px;
+            text-decoration: none;
+            float: right;
+        }
+        a:hover {
+            background-color: skyblue;
+        }
+        .icon {
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            position: relative;
+            margin: 5px;
+            font-size: 24px;
+        }
+        .icon:hover {
+            background-color: #e0e0e0;
+        }
+        .icon.cross {
+            background-color: red;
+            color: white;
+        }
+        .icon.tick {
+            background-color: green;
+            color: white;
+        }
+        #buttonContainer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <h1>Index Page</h1>
+        <a href="login.html">Login</a>
+        <div id="buttonContainer" style="clear: both;"></div>
+    </div>
+</body>
+</html>

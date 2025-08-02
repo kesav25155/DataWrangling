@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next</title>
+    <style>
+        body {
+            color: skyblue;
+            background-image: url("polygon-scatter-haikei.png");
+            font-family: Arial, sans-serif;
+        }
+        .content-wrapper {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            color: white;
+        }
+        h1, h2, p {
+            text-align: center;
+            color: skyblue;
+        }
+        input[type="text"], input[type="password"], input[type="submit"] {
+            display: block;
+            width: 20%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 2px solid skyblue;
+            border-radius: 5px;
+            background-color: #f0f8ff;
+            font-size: 16px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: skyblue; /* Modern browsers */
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        /* For older browsers */
+        input[type="radio"]::before {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid skyblue;
+            background-color: #f0f8ff;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        input[type="radio"]:checked::before {
+            background-color: skyblue;
+        }
+        label {
+            margin-right: 10px;
+            color: skyblue;
+        }
+        input[type="submit"] {
+            width: auto;
+            background-color: cornflowerblue;
+            color: midnightblue;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: skyblue;
+        }
+        @media screen and (max-width:786px) {
+            input[type="text"] {
+                width: 70%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <h1>Next Page</h1>
+        <form onsubmit="submitForm(); return false;">
+            <label for="name" style="color: cornflowerblue;">Name:</label>
+            <input type="text" id="name" name="name" value="" readonly><br><br>
+            <label style="color: cornflowerblue;">Emotion:</label><br>
+            <input type="radio" id="happy" name="emotion" value="happy">
+            <label for="happy">Happy</label><br>
+            <input type="radio" id="sad" name="emotion" value="sad">
+            <label for="sad">Sad</label><br>
+            <input type="radio" id="angry" name="emotion" value="angry">
+            <label for="angry">Angry</label><br>
+            <input type="radio" id="fearful" name="emotion" value="fearful">
+            <label for="fearful">Fearful</label><br>
+            <input type="radio" id="disgusted" name="emotion" value="disgusted">
+            <label for="disgusted">Disgusted</label><br>
+            <input type="radio" id="surprised" name="emotion" value="surprised">
+            <label for="surprised">Surprised</label><br><br>
+            <label style="color: cornflowerblue;">Sentiment:</label><br>
+            <input type="radio" id="positive" name="sentiment" value="positive">
+            <label for="positive">Positive</label><br>
+            <input type="radio" id="neutral" name="sentiment" value="neutral">
+            <label for="neutral">Neutral</label><br>
+            <input type="radio" id="negative" name="sentiment" value="negative">
+            <label for="negative">Negative</label><br><br>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+    <script>
+        const user = sessionStorage.getItem('name');
+        if (user) {
+            document.getElementById('name').value = user;
+        } else {
+            // If user is not found in sessionStorage, redirect to login page
+            window.location.href = 'login.html';
+        }
+
+        function submitForm() {
+            const emotion = document.querySelector('input[name="emotion"]:checked');
+            const sentiment = document.querySelector('input[name="sentiment"]:checked');
+
+            if (emotion && sentiment) {
+                // Form submitted successfully
+                alert('Form submitted successfully!');
+
+                // Optionally, you can update localStorage/sessionStorage to mark completion
+                markAsComplete();
+
+                // Redirect back to index.html or any other page
+                window.location.href = 'index.html';
+            } else {
+                alert('Please select both emotion and sentiment.');
+            }
+        }
+
+        function markAsComplete() {
+            const user = sessionStorage.getItem('name');
+            // Update progress in localStorage/sessionStorage as needed
+            // For example:
+            const progress = JSON.parse(localStorage.getItem('progress')) || {};
+            progress[user] = progress[user] || {};
+            progress[user]['nextFormCompleted'] = true;
+            localStorage.setItem('progress', JSON.stringify(progress));
+
+            // Set formSubmitted flag in sessionStorage
+            sessionStorage.setItem('formSubmitted', 'true');
+        }
+    </script>
+</body>
+</html>

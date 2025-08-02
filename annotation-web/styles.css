@@ -1,0 +1,135 @@
+
+        body {
+            color: skyblue;
+            background-image: url("polygon-scatter-haikei.png");
+            font-family: Arial, sans-serif;
+        }
+        .content-wrapper {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+            color: white;
+        }
+        h1, h2, p {
+            text-align: center;
+            color: skyblue;
+        }
+        .box {
+            border-style: ridge;
+            border-width: 5px;
+            border-color: cornflowerblue;
+            padding: 20px;
+            width: 100%;
+            margin: auto;
+        }
+        .media-container {
+            text-align: center;
+        }
+        .video-player, .audio-player {
+            display: block;
+            margin: 20px auto;
+            border-radius: 20px;
+            background-color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-player {
+            width: 500px;
+            height: 350px;
+        }
+        .audio-player {
+            width: 400px;
+            height: 50px;
+        }
+        .play-button, .pause-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+        }
+        .play-button {
+            display: block;
+        }
+        .pause-button {
+            display: none;
+        }
+        .status {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .tick {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        .tick.completed::after {
+            content: "✔";
+            color: #39ff14; /* Fluorescent green */
+        }
+        .tick.pending::after {
+            content: "○";
+            color: #ffc107; /* Yellow */
+        }
+        .tick.failed::after {
+            content: "✖";
+            color: #dc3545; /* Red */
+        }
+        a {
+            display: block;
+            width: 60px;
+            margin: 20px auto;
+            text-align: center;
+            color: midnightblue;
+            padding: 10px;
+            border: 20px;
+            background-color: cornflowerblue;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        a:hover {
+            background-color: skyblue;
+        }
+        .manual-tick-button {
+            display: block;
+            width: 120px;
+            margin: 20px auto;
+            text-align: center;
+            color: midnightblue;
+            padding: 10px;
+            background-color: cornflowerblue;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .manual-tick-button:hover {
+            background-color: skyblue;
+        }
+        @media only screen and (max-width: 786px) {
+            .content-wrapper {
+                width: 90%;
+                padding: 15px;
+            }
+            .box {
+                width: 100%;
+                padding: 10px;
+            }
+            .video-player {
+                width: 100%;
+                height: auto;
+            }
+            .audio-player {
+                width: 100%;
+                height: 50px;
+            }
+            .status {
+                font-size: 14px;
+            }
+            .play-button, .pause-button {
+                font-size: 16px; /* Adjust font size for smaller screens */
+            }
+        }
